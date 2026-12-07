@@ -394,16 +394,16 @@ dialog img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;background:#f
       <div style="position:relative;z-index:1">
         <div class="badges">
           <span class="badge cyan">M.Tech dissertation</span>
-          <span class="badge green">v1.3 · live console</span>
+          <span class="badge green">v1.4 · live console</span>
           <span class="badge amber">Citable, Zenodo DOI</span>
         </div>
         <h3>CP-DFIR: A Scalable Cross-Platform DFIR Framework for Automated Evidence Collection, Correlation and Cloud Forensic Investigation</h3>
-        <p>When a system is breached, investigators lose hours collecting logs and artifacts by hand from different machines. CP-DFIR collects evidence from Windows, Linux and AWS automatically, converts it to one common schema and correlates it into a single attack timeline using <strong style="color:var(--text);font-weight:500">57 MITRE ATT&amp;CK-mapped rules</strong>.</p>
-        <p>Every step is written to a tamper-evident, HMAC-signed chain-of-custody ledger. In testing it <strong style="color:var(--text);font-weight:500">detected 25 out of 25</strong> simulated evidence-tampering attempts.</p>
+        <p>When a system is breached, investigators lose hours collecting logs and artifacts by hand from different machines. CP-DFIR collects evidence from Windows, Linux and AWS automatically, converts it to one common schema and correlates it into a single attack timeline using <strong style="color:var(--text);font-weight:500">74 MITRE ATT&amp;CK-mapped rules</strong>.</p>
+        <p>Every step is written to a tamper-evident, HMAC-signed chain-of-custody ledger. In testing it <strong style="color:var(--text);font-weight:500">detected 30 out of 30</strong> simulated evidence-tampering attempts.</p>
         <div class="actions">
           <a class="btn primary" href="https://cp-dfir-console.onrender.com/" target="_blank" rel="noopener">Open the live console</a>
-          <a class="btn" href="https://github.com/jayveervasava/DFIR-Framework-WebApp" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://doi.org/10.5281/zenodo.23973650" target="_blank" rel="noopener">DOI</a>
+          <a class="btn" href="https://github.com/jayveervasava/CP-DFIR" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.24847064" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <div style="position:relative;z-index:1">
@@ -600,8 +600,8 @@ dialog img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;background:#f
 const GH="https://github.com/jayveervasava/";
 const projects = [
   {img:"cp-dfir", where:"M.Tech dissertation", cat:["forensics"], t:"CP-DFIR: Cross-Platform DFIR Framework",
-   d:"Collects evidence from Windows, Linux and AWS and builds one attack timeline with <b>57 MITRE ATT&amp;CK rules</b>. Its signed chain-of-custody ledger caught <b>25/25</b> tampering attempts.",
-   tags:["Python","DFIR","AWS","MITRE ATT&CK"], live:"https://cp-dfir-console.onrender.com/", gh:GH+"DFIR-Framework-WebApp"},
+   d:"Collects evidence from Windows, Linux and AWS and builds one attack timeline with <b>74 MITRE ATT&amp;CK rules</b>. Its signed chain-of-custody ledger caught <b>30/30</b> tampering attempts.",
+   tags:["Python","DFIR","AWS","MITRE ATT&CK"], live:"https://cp-dfir-console.onrender.com/", gh:GH+"CP-DFIR"},
   {img:"relic-ids", where:"M.Tech research", cat:["network","soc"], t:"RELIC-IDS: Hybrid Intrusion Detection",
    d:"Reads packet captures, flow files or live traffic and scores every flow with three detection layers, explains each alert and exports PDF incident reports.",
    tags:["Python","PCAP","Machine learning","IDS"], live:"https://relic-ids.onrender.com", gh:GH+"relic-ids"},
@@ -713,7 +713,7 @@ const lines=[
   ["cmd","cat focus.txt"],
   ["out","digital forensics (dfir)\nthreat detection\nsecurity operations"],
   ["cmd","./status --projects"],
-  ["out",'cp-dfir v1.3 ......... <span class="ok">live</span>\nprojects ............. <span class="wa">9 built, 8 live</span>'],
+  ["out",'cp-dfir v1.4 ......... <span class="ok">live</span>\nprojects ............. <span class="wa">9 built, 8 live</span>'],
   ["cmd","./availability"],
   ["out",'new roles ............ <span class="ok">open</span>']
 ];
