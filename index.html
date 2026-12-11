@@ -203,6 +203,11 @@ h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:
 .paper .ico{width:46px;height:46px;border-radius:12px;background:var(--amber-dim);border:1px solid rgba(245,184,65,.3);display:grid;place-items:center;color:var(--amber)}
 .paper .ico svg{width:22px;height:22px}
 .paper p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:70ch}
+.mslist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.mslist li{border-top:1px solid var(--line);padding-top:12px}
+.mslist b{color:var(--text);font-weight:500}
+.mslist span{display:block;color:var(--muted);font-size:14.5px;margin-top:3px}
+.mslist a{font-size:14px;margin-left:6px}
 
 /* projects */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
@@ -387,7 +392,7 @@ dialog img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;background:#f
   <div class="wrap">
     <div class="sec-head">
       <h2>Research</h2>
-      <p>My M.Tech dissertation and the research study behind my intrusion detection work.</p>
+      <p>My M.Tech dissertation, my intrusion detection research, and research manuscripts on my other projects.</p>
     </div>
 
     <article class="case reveal">
@@ -425,6 +430,25 @@ dialog img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;background:#f
         <p>Why intrusion detection models that score 99% on lab datasets fail on real networks, and five tests that show it: unseen attacks, false-alarm control, rare classes, feature mimicry and deployment cost. Written up as a review article and a research article for journal submission; code and results are public.</p>
       </div>
       <a class="btn" href="https://github.com/jayveervasava/relic-ids" target="_blank" rel="noopener">Code and results</a>
+    </article>
+
+    <article class="paper reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <div>
+        <div class="badges" style="margin-bottom:8px"><span class="badge green">Research · manuscripts in preparation, 2026</span></div>
+        <h3>Project research papers</h3>
+        <p>Each of my main projects is being written up as a research article and a review article (IEEE format), with the experiments, data and scripts published on GitHub.</p>
+        <ul class="mslist">
+          <li><b>Beyond Tamper-Evidence: Committed Plans and Completeness Checks for Auditable AI Agents in Cyber-Crime Investigation</b><a href="https://github.com/jayveervasava/verifiable-ai-investigator" target="_blank" rel="noopener">Code and data</a><span>Hash chains alone missed every hidden agent-side change in 12 manipulation tests; the completeness check caught all of them with no false alarms.</span></li>
+          <li><b>Explainable Static Triage of Windows Executables: High Precision, Low Recall, and a Corpus Shortcut</b><a href="https://github.com/jayveervasava/static-file-inspector" target="_blank" rel="noopener">Code and data</a><span>Tested on 1,668 real Windows files: zero false alarms at the high threshold, and a dataset shortcut that inflated a learned model's accuracy.</span></li>
+          <li><b>Where Passive ARP Spoofing Detection Fails: A 16-Scenario Benchmark and a Repeated-Reply Rule</b><a href="https://github.com/jayveervasava/packet-sniffer-arp-detect" target="_blank" rel="noopener">Code and data</a><span>800 simulated network runs; a new rule raised attack detection from 75% to 100%.</span></li>
+          <li><b>Testing a Milestone-Escrow Crowdfunding Contract: Gas, Invariants, a Fund-Locking Flaw and the Limits of Donor Voting</b><a href="https://github.com/jayveervasava/daansetu" target="_blank" rel="noopener">Code and data</a><span>Found and fixed a flaw that could lock donor funds permanently; showed why money-weighted voting can be captured by the creator.</span></li>
+          <li><b>Layers, Not Rules: Measuring an Educational Antivirus Engine and Adding Similarity Signatures</b><a href="https://github.com/jayveervasava/basic-antivirus-simulation" target="_blank" rel="noopener">Code and data</a><span>Layers together flagged 68% of real malware at a 2.4% false-alarm rate; new TLSH signatures caught every modified copy of known samples.</span></li>
+          <li><b>Testing the Tester: A Black-Box Security Assessment of an Open-Source SOC Platform</b><a href="https://github.com/jayveervasava/vigil-soc" target="_blank" rel="noopener">Code and data</a><span>Passed access-control, injection, XSS and session tests; found and fixed an insecure first-admin default.</span></li>
+          <li><b>An Explainable Content-Based Career Recommender for Indian School Students</b><a href="https://github.com/jayveervasava/ai-career-guidance-tool" target="_blank" rel="noopener">Code and data</a><span>Offline tests on 40 careers: the right career ranked first in 73% of noisy profiles, against 37% for interest-only matching. Team project.</span></li>
+          <li><b>rootjavs: Design and Technical Evaluation of an Install-Free, Browser-Based Platform for Hands-On Computer and Cyber Security Learning</b><a href="https://github.com/jayveervasava/rootjavs" target="_blank" rel="noopener">Code and data</a><span>Platform design, the course and lab catalogue, and a technical evaluation of my learning site with Lighthouse.</span></li>
+        </ul>
+      </div>
     </article>
   </div>
 </section>
@@ -602,26 +626,29 @@ const projects = [
   {img:"cp-dfir", where:"M.Tech dissertation", cat:["forensics"], t:"CP-DFIR: Cross-Platform DFIR Framework",
    d:"Collects evidence from Windows, Linux and AWS and builds one attack timeline with <b>74 MITRE ATT&amp;CK rules</b>. Its signed chain-of-custody ledger caught <b>30/30</b> tampering attempts.",
    tags:["Python","DFIR","AWS","MITRE ATT&CK"], live:"https://cp-dfir-console.onrender.com/", gh:GH+"CP-DFIR"},
+  {img:"verifiable-ai-investigator", where:"M.Tech project", cat:["forensics"], t:"Verifiable AI Investigator",
+   d:"An AI agent for police cyber-cell investigations whose every step is written to a tamper-evident ledger, with a <b>completeness check</b> that catches skipped or hidden steps, and IT Act / BNS mapping for the officer to confirm.",
+   tags:["Python","AI agents","Hash chain","DFIR"], gh:GH+"verifiable-ai-investigator"},
   {img:"relic-ids", where:"M.Tech research", cat:["network","soc"], t:"RELIC-IDS: Hybrid Intrusion Detection",
    d:"Reads packet captures, flow files or live traffic and scores every flow with three detection layers, explains each alert and exports PDF incident reports.",
    tags:["Python","PCAP","Machine learning","IDS"], live:"https://relic-ids.onrender.com", gh:GH+"relic-ids"},
   {img:"vgil-soc", where:"M.Tech project", cat:["soc","web"], t:"VGIL: SOC Threat Monitoring Platform",
-   d:"A security operations platform with <b>45+ REST endpoints</b>, live alert streaming, an analyst triage dashboard and a detection engine that generates SOC telemetry.",
+   d:"A security operations platform with <b>110+ API routes</b>, live alert streaming, an analyst triage dashboard and a detection engine. A black-box security assessment found and fixed an insecure first-admin default.",
    tags:["Node.js","Express","SQLite","SSE"], live:"https://jayveervasava.in/vigil-soc/", gh:GH+"vigil-soc"},
   {img:"static-file-inspector", where:"M.Tech project", cat:["malware","forensics"], t:"Static File Inspector",
-   d:"Analyses a suspicious file without running it: hashes, true file type, entropy, PE structure, strings, IOC extraction and MITRE ATT&amp;CK leads.",
+   d:"Analyses a suspicious file without running it: hashes, file type, entropy, PE structure, strings, IOCs and MITRE ATT&amp;CK leads. Evaluated on <b>1,668 real Windows files</b>.",
    tags:["Malware analysis","JavaScript","Python"], live:"https://jayveervasava.in/static-file-inspector/", gh:GH+"static-file-inspector"},
   {img:"packet-sniffer", where:"SkillFied internship", cat:["network"], t:"Packet Sniffer + ARP Spoofing Detector",
-   d:"Decodes network traffic and detects man-in-the-middle ARP spoofing (MITRE T1557.002), with a Flask dashboard and PCAP, JSON, CSV and HTML exports.",
+   d:"Decodes network traffic and detects man-in-the-middle ARP spoofing (MITRE T1557.002). v2 catches <b>100% of attacks</b> in a 16-scenario benchmark, up from 75%.",
    tags:["Python","Scapy","Flask"], live:"https://packet-sniffer-arp-detector.onrender.com", gh:GH+"packet-sniffer-arp-detect"},
   {img:"antivirus", where:"SkillFied internship", cat:["malware"], t:"Basic Antivirus Simulation",
-   d:"Combines signature matching, YARA-style rules mapped to MITRE ATT&amp;CK and heuristics into one explainable 0–100 risk score, with quarantine and live folder monitoring.",
+   d:"Combines signatures, YARA-style rules and heuristics into one explainable 0–100 risk score, with quarantine and live monitoring. v2 adds <b>TLSH similarity signatures</b> that catch modified malware copies.",
    tags:["Python","YARA","Flask"], live:"https://basic-antivirus-simulation.onrender.com", gh:GH+"basic-antivirus-simulation"},
   {img:"career-guidance", where:"B.Tech minor project", cat:["web"], t:"AI Career Guidance Tool",
-   d:"Students answer an 18-question interest quiz and get their top 5 matching careers with a roadmap, entrance exams and salary range. Built in a team of three.",
+   d:"Students answer an 18-question interest quiz and get their top 5 matching careers with a roadmap, entrance exams and salary range. Built in a team of three; evaluated offline on 40 careers.",
    tags:["Python","Streamlit","scikit-learn"], live:"https://ai-career-guidance-tool-z69smste3d9upcvsmjrlwv.streamlit.app", gh:GH+"ai-career-guidance-tool"},
-  {img:"daansetu", where:"B.Tech project", cat:["web"], t:"DaanSetu: Blockchain Crowdfunding",
-   d:"Donations are held in a smart-contract escrow and released milestone by milestone, only when donors don't object. Missed goals are refunded automatically.",
+  {img:"daansetu", where:"B.Tech project", cat:["web"], t:"Crypto Crowdfunding: Blockchain Escrow",
+   d:"Donations are held in a smart-contract escrow and released milestone by milestone, only when donors don't object. v2 fixes a flaw that could <b>lock donor funds</b>; missed goals are refunded automatically.",
    tags:["Solidity","React","ethers.js"], gh:GH+"daansetu"},
   {img:"rootjavs", where:"Founder", cat:["web"], t:"rootjavs: From User to Root",
    d:"A learning platform I founded with <b>149 courses</b> across cyber security, AI, coding and computer basics, with in-browser labs, exams and certificates.",
